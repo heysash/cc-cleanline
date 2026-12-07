@@ -101,9 +101,17 @@ setup() {
 
 # --- get_model_info: current generation models --------------------------------
 
-@test "get_model_info: Fable 5.1 → '✦ Fable 5.1' (current top tier)" {
-    result=$(get_model_info 'claude-fable-5-1')
-    assert_contains "$result" '✦ Fable 5.1'
+@test "get_model_info: Fable 5.2 → '✦ Fable 5.2' (current top tier)" {
+    result=$(get_model_info 'claude-fable-5-2')
+    assert_contains "$result" '✦ Fable 5.2'
+    assert_not_contains "$result" 'legacy'
+}
+
+@test "get_model_info: Fable 5.2 Bedrock ID → 'global.' prefix ignored by end-anchoring" {
+    # Fable 5.2 is listed on Bedrock only with the cross-region 'global.'
+    # inference-profile prefix.
+    result=$(get_model_info 'global.anthropic.claude-fable-5-2')
+    assert_contains "$result" '✦ Fable 5.2'
     assert_not_contains "$result" 'legacy'
 }
 
@@ -133,19 +141,25 @@ setup() {
     assert_not_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Haiku 4.5 with date suffix → '✧ Haiku 4.5'" {
-    result=$(get_model_info 'claude-haiku-4-5-20251001')
-    assert_contains "$result" '✧ Haiku 4.5'
+@test "get_model_info: Haiku 5.5 → '✧ Haiku 5.5' (current Haiku)" {
+    result=$(get_model_info 'claude-haiku-5-5')
+    assert_contains "$result" '✧ Haiku 5.5'
     assert_not_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Haiku 4.5 Vertex AI ID (@date) → '✧ Haiku 4.5'" {
-    result=$(get_model_info 'claude-haiku-4-5@20251001')
-    assert_contains "$result" '✧ Haiku 4.5'
+@test "get_model_info: Haiku 5.5 Bedrock ID → provider prefix ignored by end-anchoring" {
+    result=$(get_model_info 'anthropic.claude-haiku-5-5')
+    assert_contains "$result" '✧ Haiku 5.5'
     assert_not_contains "$result" 'legacy'
 }
 
 # --- get_model_info: legacy models --------------------------------------------
+
+@test "get_model_info: Fable 5.1 → legacy marker (demoted by Fable 5.2)" {
+    result=$(get_model_info 'claude-fable-5-1')
+    assert_contains "$result" '✦ Fable 5.1'
+    assert_contains "$result" 'legacy'
+}
 
 @test "get_model_info: Fable 5 → legacy marker (demoted by Fable 5.1)" {
     result=$(get_model_info 'claude-fable-5')
@@ -195,12 +209,6 @@ setup() {
     assert_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Opus 4.5 with date → legacy marker" {
-    result=$(get_model_info 'claude-opus-4-5-20251101')
-    assert_contains "$result" 'Opus 4.5'
-    assert_contains "$result" 'legacy'
-}
-
 @test "get_model_info: Sonnet 5 → legacy marker (demoted by Sonnet 5.5)" {
     result=$(get_model_info 'claude-sonnet-5')
     assert_contains "$result" '☆ Sonnet 5'
@@ -213,22 +221,42 @@ setup() {
     assert_contains "$result" 'legacy'
 }
 
+@test "get_model_info: Haiku 4.5 with date suffix → legacy marker (demoted by Haiku 5.5)" {
+    result=$(get_model_info 'claude-haiku-4-5-20251001')
+    assert_contains "$result" '✧ Haiku 4.5'
+    assert_contains "$result" 'legacy'
+}
+
+@test "get_model_info: Haiku 4.5 Vertex AI ID (@date) → legacy marker" {
+    result=$(get_model_info 'claude-haiku-4-5@20251001')
+    assert_contains "$result" '✧ Haiku 4.5'
+    assert_contains "$result" 'legacy'
+}
+
 # --- get_model_info: deprecated models ----------------------------------------
 
-@test "get_model_info: Sonnet 4.5 → deprecated colour + legacy marker" {
-    # Deprecated 2026-09-30, retires 2026-11-30: still served, so the entry
-    # stays, but it renders in COLOR_DEPRECATED instead of the Sonnet legacy
+@test "get_model_info: Opus 4.5 → deprecated colour + legacy marker" {
+    # Deprecated 2026-11-23, retires 2027-01-22: still served, so the entry
+    # stays, but it renders in COLOR_DEPRECATED instead of the Opus legacy
     # colour. An empty COLOR_DEPRECATED would collapse "|${COLOR_DEPRECATED}"
     # to "|" and match every result — hence the explicit non-empty check.
     [ -n "$COLOR_DEPRECATED" ]
-    result=$(get_model_info 'claude-sonnet-4-5-20250929')
-    assert_contains "$result" '☆ Sonnet 4.5'
+    result=$(get_model_info 'claude-opus-4-5-20251101')
+    assert_contains "$result" '★ Opus 4.5'
     assert_contains "$result" 'legacy'
     assert_contains "$result" "|${COLOR_DEPRECATED}"
-    assert_not_contains "$result" "|${COLOR_SONNET_LEGACY}"
+    assert_not_contains "$result" "|${COLOR_OPUS_LEGACY}"
 }
 
 # --- get_model_info: retired / fallback ---------------------------------------
+
+@test "get_model_info: retired Sonnet 4.5 → fallback (case entry removed)" {
+    # Anthropic retired Sonnet 4.5 on 2026-11-30; the dedicated case entry
+    # is gone, so the ID renders via the display_name fallback instead.
+    result=$(get_model_info 'claude-sonnet-4-5-20250929' 'Sonnet')
+    assert_contains "$result" '●'
+    assert_not_contains "$result" '☆'
+}
 
 @test "get_model_info: retired Opus 4.1 → fallback (case entry removed)" {
     # Anthropic retired Opus 4.1 on 2026-08-05; the dedicated case entry
@@ -259,13 +287,16 @@ setup() {
     assert_not_contains "$result" '✧'
 }
 
-@test "get_model_info: Mythos 5.1 → fallback (out of scope, never mapped)" {
-    # Mythos is a Project-Glasswing-only model and deliberately has no case
+@test "get_model_info: Mythos 5.x → fallback (out of scope, never mapped)" {
+    # Mythos is a limited-availability model and deliberately has no case
     # entry. This guard keeps it from ever being folded into the Fable tier.
-    result=$(get_model_info 'claude-mythos-5-1' 'Mythos')
-    assert_contains "$result" '●'
-    assert_not_contains "$result" '✦'
-    assert_not_contains "$result" 'Fable'
+    local id
+    for id in claude-mythos-5-2 claude-mythos-5-1 claude-mythos-5; do
+        result=$(get_model_info "$id" 'Mythos')
+        assert_contains "$result" '●'
+        assert_not_contains "$result" '✦'
+        assert_not_contains "$result" 'Fable'
+    done
 }
 
 @test "get_model_info: unknown ID → display_name fallback with neutral icon" {
@@ -360,12 +391,34 @@ setup() {
     assert_not_contains "$result" 'Sonnet 5.5'
 }
 
-@test "guard: sonnet-4-5 stays Sonnet 4.5 and never collapses into Sonnet 5" {
-    # Mirror of the opus-4-5 guard: the deprecated 4-5 and the current 5-5
-    # IDs differ by a single digit.
+@test "guard: retired sonnet-4-5 never collapses into Sonnet 5" {
+    # The retired 4-5 and the current 5-5 IDs differ by a single digit.
+    # *sonnet-4-5 was removed on retirement (2026-11-30), so only the
+    # negative half of the old digit-swap guard remains.
     result=$(get_model_info 'claude-sonnet-4-5')
-    assert_contains "$result" 'Sonnet 4.5'
     assert_not_contains "$result" 'Sonnet 5'
+}
+
+@test "guard: haiku-5-5 case does NOT swallow a hypothetical haiku-5-50" {
+    result=$(get_model_info 'claude-haiku-5-50')
+    assert_not_contains "$result" 'Haiku 5.5'
+}
+
+@test "guard: haiku-4-5 stays Haiku 4.5 and never collapses into Haiku 5" {
+    # Mirror of the opus-4-5 guard: the 4-5 and 5-5 IDs differ by one digit.
+    result=$(get_model_info 'claude-haiku-4-5')
+    assert_contains "$result" 'Haiku 4.5'
+    assert_not_contains "$result" 'Haiku 5'
+}
+
+@test "guard: fable-5-2 is matched by its own entry, never the major-only *fable-5" {
+    result=$(get_model_info 'claude-fable-5-2')
+    assert_contains "$result" '✦ Fable 5.2'
+}
+
+@test "guard: fable-5-2 case does NOT swallow a hypothetical fable-5-20" {
+    result=$(get_model_info 'claude-fable-5-20')
+    assert_not_contains "$result" 'Fable 5.2'
 }
 
 @test "guard: fable-5-1 case does NOT swallow a hypothetical fable-5-10" {

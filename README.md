@@ -19,8 +19,8 @@ adaptive Worktree / Output-Style / Vim / PR rows — without visual noise.
 Rewritten in 2026 to consume Claude Code's native statusline JSON fields
 directly (`context_window.*`, `cost.*`, `rate_limits.*`, `worktree.*`,
 `output_style.*`, `vim.*`, `pr.*`, `effort.level`) and to recognise the
-current model line-up: **Fable 5.1**, **Opus 5.5** (incl. `[1m]` context),
-**Sonnet 5.5**, **Haiku 4.5**, plus legacy markers for everything older
+current model line-up: **Fable 5.2**, **Opus 5.5** (incl. `[1m]` context),
+**Sonnet 5.5**, **Haiku 5.5**, plus legacy markers for everything older
 and a dark-grey tint for deprecated models.
 
 ## What the status line looks like
@@ -70,32 +70,33 @@ Restart Claude Code (or `/exit`) and the status line will appear.
 
 | Pattern (`model.id`)           | Display       | Marker  | Notes                                  |
 | ------------------------------ | ------------- | ------- | -------------------------------------- |
-| `claude-fable-5-1`             | `✦ Fable 5.1` |         | current top tier; lavender             |
-| `claude-fable-5`               | `✦ Fable 5`   | legacy  | dimmed lavender                        |
+| `claude-fable-5-2`             | `✦ Fable 5.2` |         | current top tier; lavender             |
+| `claude-fable-5-1`             | `✦ Fable 5.1` | legacy  | dimmed lavender                        |
+| `claude-fable-5`               | `✦ Fable 5`   | legacy  |                                        |
 | `claude-opus-5-5`              | `★ Opus 5.5`  |         | current                                |
 | `claude-opus-5-5[1m]`          | `★ Opus 5.5 ¹ᴹ` | `¹ᴹ`  | 1M context window                      |
 | `claude-opus-5`                | `★ Opus 5`    | legacy  | dimmed colour                          |
 | `claude-opus-4-8`              | `★ Opus 4.8`  | legacy  |                                        |
 | `claude-opus-4-7`              | `★ Opus 4.7`  | legacy  |                                        |
 | `claude-opus-4-6`              | `★ Opus 4.6`  | legacy  |                                        |
-| `claude-opus-4-5-…`            | `★ Opus 4.5`  | legacy  | date-suffixed IDs auto-normalised      |
+| `claude-opus-4-5-…`            | `★ Opus 4.5`  | legacy  | deprecated: dark grey; retires 2027-01-22 |
 | `claude-sonnet-5-5`            | `☆ Sonnet 5.5`|         | current                                |
 | `claude-sonnet-5`              | `☆ Sonnet 5`  | legacy  | dimmed colour                          |
 | `claude-sonnet-4-6`            | `☆ Sonnet 4.6`| legacy  |                                        |
-| `claude-sonnet-4-5-…`          | `☆ Sonnet 4.5`| legacy  | deprecated: dark grey; retires 2026-11-30 |
-| `claude-haiku-4-5-…`           | `✧ Haiku 4.5` |         | current; sky-blue; no retirement before 2026-10-15 |
+| `claude-haiku-5-5`             | `✧ Haiku 5.5` |         | current; sky-blue                      |
+| `claude-haiku-4-5-…`           | `✧ Haiku 4.5` | legacy  | dimmed colour; date-suffixed IDs auto-normalised |
 | anything else                  | `● <name>`    |         | falls back to `model.display_name`     |
 
 The `¹ᴹ` badge is model-agnostic: any `…[1m]` ID renders it, current or
 legacy. Deprecated models — still served, but with an announced
 retirement date — keep their row and the `⚠legacy` marker but render in
 dark grey (`COLOR_DEPRECATED`) until they retire; currently that is
-Sonnet 4.5, retiring 2026-11-30. Models Anthropic has retired entirely
+Opus 4.5, retiring 2027-01-22. Models Anthropic has retired entirely
 (Haiku 3.5, retired 2026-02-19; Opus 4 and Sonnet 4, retired 2026-06-15;
-Opus 4.1, retired 2026-08-05) are dropped from the table and render via
-the fallback row. `claude-mythos-5-1` is deliberately unmapped for the
-same reason — it is a Project-Glasswing-only model and falls through to
-the fallback too.
+Opus 4.1, retired 2026-08-05; Sonnet 4.5, retired 2026-11-30) are
+dropped from the table and render via the fallback row. The Mythos IDs
+(`claude-mythos-5-2` and older) are deliberately unmapped — Mythos is a
+limited-availability model and falls through to the fallback too.
 
 Provider IDs are normalised as well: date suffixes — first-party
 `-YYYYMMDD` and Vertex AI `@YYYYMMDD` — are stripped before matching,
@@ -105,7 +106,7 @@ suffix fall back to `model.display_name`.
 
 Lifecycle states follow Anthropic's
 [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
-page (last checked 2026-10-01).
+page (last checked 2026-12-07).
 
 The effort badge appended to the model name is a 4-star meter
 (constant width, filled stars = level — scannable without counting):
