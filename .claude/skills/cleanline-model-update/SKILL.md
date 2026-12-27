@@ -199,8 +199,8 @@ Checklist; patterns in `references/test-patterns.md`:
    - Otherwise one fixture per model, cloned from its family predecessor.
 2. **Move the context fixtures** to the current IDs so the extras snapshots
    stay free of legacy noise:
-   - `high-rate-limit`, `max-effort`, `with-output-style`, `with-pr-context`
-     and `with-worktree` get the current Opus
+   - `high-rate-limit`, `max-effort`, `no-rate-limits`, `with-output-style`,
+     `with-pr-context` and `with-worktree` get the current Opus
    - `with-vim-mode` gets the current Sonnet
 
    Use `perl -pi -e 's/"<old>"/"<new>"/' tests/fixtures/<file>.json`.

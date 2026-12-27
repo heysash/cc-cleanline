@@ -43,6 +43,21 @@ run_snapshot() {
     assert_snapshot "$name" "$actual"
 }
 
+@test "snapshot: opus-5-6-basic" {
+    require_jq
+    run_snapshot opus-5-6-basic
+}
+
+@test "snapshot: opus-5-6-1m-context" {
+    require_jq
+    run_snapshot opus-5-6-1m-context
+}
+
+@test "snapshot: sonnet-5-6" {
+    require_jq
+    run_snapshot sonnet-5-6
+}
+
 @test "snapshot: fable-5-2" {
     require_jq
     run_snapshot fable-5-2

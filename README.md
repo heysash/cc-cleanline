@@ -19,8 +19,8 @@ adaptive Worktree / Output-Style / Vim / PR rows — without visual noise.
 Rewritten in 2026 to consume Claude Code's native statusline JSON fields
 directly (`context_window.*`, `cost.*`, `rate_limits.*`, `worktree.*`,
 `output_style.*`, `vim.*`, `pr.*`, `effort.level`) and to recognise the
-current model line-up: **Fable 5.2**, **Opus 5.5** (incl. `[1m]` context),
-**Sonnet 5.5**, **Haiku 5.5**, plus legacy markers for everything older
+current model line-up: **Fable 5.2**, **Opus 5.6** (incl. `[1m]` context),
+**Sonnet 5.6**, **Haiku 5.5**, plus legacy markers for everything older
 and a dark-grey tint for deprecated models.
 
 ## What the status line looks like
@@ -30,7 +30,7 @@ appear only when the underlying data is present.
 
 ```
 ● git branch main (+15/-3) ▶ ./cc-cleanline
-★ Opus 5.5 ¹ᴹ ★★★★ 142.3k · 14.2% (1M) ⏱ Reset 2h 43m
+★ Opus 5.6 ¹ᴹ ★★★★ 142.3k · 14.2% (1M) ⏱ Reset 2h 43m
   ● 5h Limit: Medium · $1.23 session
 🌿 worktree: curious-feature ▸ branch: claude/curious-feature
 ⚙ style: Explanatory · vim: INSERT · PR #42 ⚠ changes_requested
@@ -75,15 +75,17 @@ Restart Claude Code (or `/exit`) and the status line will appear.
 | `claude-fable-5-2`             | `✦ Fable 5.2` |         | current top tier; lavender             |
 | `claude-fable-5-1`             | `✦ Fable 5.1` | legacy  | dimmed lavender                        |
 | `claude-fable-5`               | `✦ Fable 5`   | legacy  |                                        |
-| `claude-opus-5-5`              | `★ Opus 5.5`  |         | current                                |
-| `claude-opus-5-5[1m]`          | `★ Opus 5.5 ¹ᴹ` | `¹ᴹ`  | 1M context window                      |
-| `claude-opus-5`                | `★ Opus 5`    | legacy  | dimmed colour                          |
+| `claude-opus-5-6`              | `★ Opus 5.6`  |         | current                                |
+| `claude-opus-5-6[1m]`          | `★ Opus 5.6 ¹ᴹ` | `¹ᴹ`  | 1M context window                      |
+| `claude-opus-5-5`              | `★ Opus 5.5`  | legacy  | dimmed colour                          |
+| `claude-opus-5`                | `★ Opus 5`    | legacy  |                                        |
 | `claude-opus-4-8`              | `★ Opus 4.8`  | legacy  |                                        |
 | `claude-opus-4-7`              | `★ Opus 4.7`  | legacy  |                                        |
 | `claude-opus-4-6`              | `★ Opus 4.6`  | legacy  |                                        |
 | `claude-opus-4-5-…`            | `★ Opus 4.5`  | legacy  | deprecated: dark grey; retires 2027-01-22 |
-| `claude-sonnet-5-5`            | `☆ Sonnet 5.5`|         | current                                |
-| `claude-sonnet-5`              | `☆ Sonnet 5`  | legacy  | dimmed colour                          |
+| `claude-sonnet-5-6`            | `☆ Sonnet 5.6`|         | current                                |
+| `claude-sonnet-5-5`            | `☆ Sonnet 5.5`| legacy  | dimmed colour                          |
+| `claude-sonnet-5`              | `☆ Sonnet 5`  | legacy  |                                        |
 | `claude-sonnet-4-6`            | `☆ Sonnet 4.6`| legacy  |                                        |
 | `claude-haiku-5-5`             | `✧ Haiku 5.5` |         | current; sky-blue                      |
 | `claude-haiku-4-5-…`           | `✧ Haiku 4.5` | legacy  | dimmed colour; date-suffixed IDs auto-normalised |
@@ -108,7 +110,7 @@ suffix fall back to `model.display_name`.
 
 Lifecycle states follow Anthropic's
 [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
-page (last checked 2026-12-07).
+page (last checked 2026-12-27).
 
 The effort badge appended to the model name is a 4-star meter
 (constant width, filled stars = level — scannable without counting):

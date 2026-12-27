@@ -74,13 +74,15 @@ get_model_info() {
         *fable-5-2)  display="Fable 5.2";  icon="✦"; color="$COLOR_FABLE" ;;
         *fable-5-1)  display="Fable 5.1";  icon="✦"; color="$COLOR_FABLE_LEGACY";  is_legacy=true ;;
         *fable-5)    display="Fable 5";    icon="✦"; color="$COLOR_FABLE_LEGACY";  is_legacy=true ;;
-        *opus-5-5)   display="Opus 5.5";   icon="★"; color="$COLOR_OPUS" ;;
+        *opus-5-6)   display="Opus 5.6";   icon="★"; color="$COLOR_OPUS" ;;
+        *opus-5-5)   display="Opus 5.5";   icon="★"; color="$COLOR_OPUS_LEGACY";  is_legacy=true ;;
         *opus-5)     display="Opus 5";     icon="★"; color="$COLOR_OPUS_LEGACY";  is_legacy=true ;;
         *opus-4-8)   display="Opus 4.8";   icon="★"; color="$COLOR_OPUS_LEGACY";  is_legacy=true ;;
         *opus-4-7)   display="Opus 4.7";   icon="★"; color="$COLOR_OPUS_LEGACY";  is_legacy=true ;;
         *opus-4-6)   display="Opus 4.6";   icon="★"; color="$COLOR_OPUS_LEGACY";  is_legacy=true ;;
         *opus-4-5)   display="Opus 4.5";   icon="★"; color="$COLOR_DEPRECATED";    is_legacy=true ;;
-        *sonnet-5-5) display="Sonnet 5.5"; icon="☆"; color="$COLOR_SONNET" ;;
+        *sonnet-5-6) display="Sonnet 5.6"; icon="☆"; color="$COLOR_SONNET" ;;
+        *sonnet-5-5) display="Sonnet 5.5"; icon="☆"; color="$COLOR_SONNET_LEGACY"; is_legacy=true ;;
         *sonnet-5)   display="Sonnet 5";   icon="☆"; color="$COLOR_SONNET_LEGACY"; is_legacy=true ;;
         *sonnet-4-6) display="Sonnet 4.6"; icon="☆"; color="$COLOR_SONNET_LEGACY"; is_legacy=true ;;
         *haiku-5-5)  display="Haiku 5.5";  icon="✧"; color="$COLOR_HAIKU" ;;

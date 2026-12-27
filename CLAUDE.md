@@ -25,7 +25,7 @@ Two design choices drive the rest:
 ## Commands
 
 ```bash
-./cc-cleanline.sh < tests/fixtures/opus-5-5-basic.json   # smoke test
+./cc-cleanline.sh < tests/fixtures/opus-5-6-basic.json   # smoke test
 bats --recursive tests/                                  # full bats suite
 bats tests/unit/model-detection.bats                     # one suite
 BATS_UPDATE_SNAPSHOTS=1 bats tests/integration/          # refresh snapshots
