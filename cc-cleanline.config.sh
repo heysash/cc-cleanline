@@ -60,6 +60,12 @@ SHOW_COST_INFO=true                     # "$1.23 session" in line 3
 # Model-name decorations
 SHOW_EFFORT_BADGE=true                  # 4-star effort meter (☆☆☆☆ … ★★★★) next to model
 SHOW_1M_BADGE=true                      # ¹ᴹ next to the model name for [1m] IDs
+
+# Prompt cache
+SHOW_CACHE_COLD=true                    # "❄ cache cold" in line 2 after a long break
+CACHE_COLD_MIN_TOKENS=50000             # Stay quiet when fewer tokens need re-caching
+
+# Lifecycle hint
 SHOW_LEGACY_MARKER=true                 # ⚠legacy hint for old model IDs
 
 # Adaptive optional lines

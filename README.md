@@ -46,6 +46,11 @@ appear only when the underlying data is present.
 - **Line 4** *(optional)* — worktree name + branch when inside a Claude Code worktree
 - **Line 5** *(optional)* — output style + Vim mode + PR number/state, in any combination
 
+After a long break line 2 can add `❄ cache cold`: the prompt cache has
+expired, so your next message re-processes the whole conversation. Starting
+fresh with `/clear` may be cheaper than carrying on. The hint needs Claude
+Code 2.1.251 or later and shows from 50k tokens on.
+
 ## Install
 
 Requires `bash`, `jq`, and (optionally) `git`. macOS + Linux supported.
@@ -142,6 +147,8 @@ Toggles most users care about:
 | `SHOW_COST_INFO`               | `true`  | `$1.23 session` in line 3                           |
 | `SHOW_EFFORT_BADGE`            | `true`  | Append the 4-star effort meter (`☆☆☆☆`…`★★★★`)      |
 | `SHOW_1M_BADGE`                | `true`  | Append `¹ᴹ` for `[1m]` variants                     |
+| `SHOW_CACHE_COLD`              | `true`  | `❄ cache cold` in line 2 once the cache has expired |
+| `CACHE_COLD_MIN_TOKENS`        | `50000` | Fewer tokens to re-cache show no hint               |
 | `SHOW_LEGACY_MARKER`           | `true`  | Append `⚠legacy` for legacy and deprecated models   |
 | `SHOW_WORKTREE_LINE`           | `true`  | Render line 4 when in a Claude Code worktree        |
 | `SHOW_EXTRAS_LINE`             | `true`  | Render line 5 (style / vim / PR)                    |
@@ -202,6 +209,7 @@ lib/
   context-display.sh             # token count + window %
   usage-tracking.sh              # cost + 5h rate-limit + reset countdown
   extras-display.sh              # worktree / style / vim / PR
+  cache-display.sh               # hint when the prompt cache has expired
   display-formatter.sh           # adaptive 2-5 line composer
   happy-mode-integration.sh      # bridge to happy-mode engine
 happy-mode/

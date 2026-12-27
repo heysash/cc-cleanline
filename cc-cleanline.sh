@@ -75,7 +75,13 @@ done < <(printf '%s' "$input" | jq -r '
     .worktree.branch // "",
     .pr.number // "",
     .pr.review_state // "",
-    .effort.level // ""
+    .effort.level // "",
+    .context_window.used_percentage // "",
+    .rate_limits.seven_day.used_percentage // "",
+    .rate_limits.seven_day.resets_at // "",
+    (if .prompt_cache.caching_observed then .prompt_cache.warm else "" end),
+    .prompt_cache.recache_tokens_if_cold // "",
+    .workspace.git_worktree // ""
 ')
 
 current_dir="${fields[0]}"
@@ -97,9 +103,17 @@ worktree_branch="${fields[15]}"
 pr_number="${fields[16]}"
 pr_review_state="${fields[17]}"
 effort_level="${fields[18]}"
+context_used_pct="${fields[19]}"
+rate_limit_7d_pct="${fields[20]}"
+rate_limit_7d_reset="${fields[21]}"
+cache_warm="${fields[22]}"
+cache_recache_tokens="${fields[23]}"
+git_worktree="${fields[24]}"
 
-# Silence shellcheck for the few variables we read for future use.
+# Silence shellcheck for fields that not every module set reads.
 : "$session_id" "$transcript_path" "$exceeds_200k"
+: "$context_used_pct" "$rate_limit_7d_pct" "$rate_limit_7d_reset"
+: "$cache_warm" "$cache_recache_tokens" "$git_worktree"
 
 # ---- Render module outputs (each: "text|color") ---------------------
 git_result=$(get_git_status)
@@ -119,6 +133,13 @@ if [[ "$context_result" == "$context_display" ]]; then
     # No pipe → empty payload
     context_display=""
     context_color=""
+fi
+
+# The cache hint belongs to the context segment and shares its color.
+cache_hint=$(format_cache_hint "$cache_warm" "$cache_recache_tokens")
+if [[ -n "$cache_hint" ]]; then
+    context_display="${context_display}${context_display:+ }${cache_hint}"
+    context_color="${context_color:-$COLOR_NEUTRAL_TEXT}"
 fi
 
 time_until_reset=$(format_time_until_reset "$rate_limit_5h_reset")

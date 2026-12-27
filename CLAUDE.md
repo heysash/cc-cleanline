@@ -53,6 +53,7 @@ lib/                       # display modules
   context-display.sh       # token count + window %
   usage-tracking.sh        # cost + 5h rate-limit + reset countdown
   extras-display.sh        # worktree / output style / vim / PR
+  cache-display.sh         # hint when the prompt cache has expired
   display-formatter.sh     # adaptive 2-5 line composer
   happy-mode-integration.sh# bridge: caller-globals → engine ctx
 
@@ -78,7 +79,7 @@ Every `lib/*.sh` formatter follows the same convention:
 - Returns a single string of the form `text|color` on stdout. A blank
   string means "this segment has no data — skip it."
 - No direct JSON parsing inside modules. `cc-cleanline.sh` parses once
-  (one `jq` call into 19 line-based shell variables) and passes the
+  (one `jq` call into 25 line-based shell variables) and passes the
   values in.
 
 `output_status_line` in `lib/display-formatter.sh` takes the rendered
@@ -101,6 +102,9 @@ whole adaptive-layout logic.
   consecutive tabs and silently shifts fields when one is empty
   (classic Bash gotcha). We use a `while IFS= read -r line; do
   fields+=("$line"); done` loop to preserve empty values.
+- **`prompt_cache.warm` is only read when `caching_observed` is true.**
+  Without caching, `warm` is always `false` and the hint would never go
+  away. jq's `//` also treats `false` as missing, hence the `if`.
 - **`HAPPY_MODE` and friends use `${VAR:-default}` in
   `cc-cleanline.config.sh`** so env vars take precedence — important
   for tests, CI, and ad-hoc debugging.

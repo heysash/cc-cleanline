@@ -158,6 +158,25 @@ run_snapshot() {
     run_snapshot with-output-style
 }
 
+# Compared by substring: only the hint belongs to this feature.
+@test "cache-cold: line 2 shows the hint before the reset countdown" {
+    require_jq
+    result=$(_run_for_snapshot cache-cold | sed -n 2p)
+    assert_contains "$result" '❄ cache cold ⏱ Reset'
+}
+
+@test "cache-cold: no hint while warm or when caching was never observed" {
+    require_jq
+    local change
+    for change in '.prompt_cache.warm = true' \
+        '.prompt_cache.caching_observed = false' 'del(.prompt_cache)'; do
+        result=$(cd "$SNAPSHOT_TMPDIR" && jq "$change" "${FIXTURES_DIR}/cache-cold.json" \
+            | HAPPY_MODE=false "${REPO_ROOT}/cc-cleanline.sh")
+        assert_contains "$result" 'Opus 5.6'
+        assert_not_contains "$result" 'cache cold'
+    done
+}
+
 @test "snapshot: with-pr-context" {
     require_jq
     run_snapshot with-pr-context
