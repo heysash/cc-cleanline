@@ -32,14 +32,16 @@ appear only when the underlying data is present.
 
 ```
 ● git branch main (+15/-3) ▶ ./cc-cleanline
-★ Opus 5.6 ¹ᴹ ★★★★ 142.3k · 14.2% (1M) ⏱ Reset 2h 43m
+★ Opus 5.6 ¹ᴹ ★★★★ 142.3k · 36% ⏱ Reset 2h 43m
   ● 5h Limit: Medium · $1.23 session
 🌿 worktree: curious-feature ▸ branch: claude/curious-feature
 ⚙ style: Explanatory · vim: INSERT · PR #42 ⚠ changes_requested
 ```
 
 - **Line 1** — git status + cwd
-- **Line 2** — model (icon, name, `¹ᴹ` if 1M context, 4-star effort meter) + token usage + reset countdown
+- **Line 2** — model (icon, name, `¹ᴹ` if 1M context, 4-star effort meter) + token usage + reset countdown.
+  The percentage is Claude Code's own and counts against the auto-compact
+  window, as `/context` does: orange from 80 %, red from 90 %
 - **Line 3** — 5h rate-limit bucket + session cost; each part is left out
   while Claude Code reports no data for it (`rate_limits` exists only for
   claude.ai subscribers, after the first API response)
@@ -138,7 +140,8 @@ Toggles most users care about:
 | ------------------------------ | ------- | --------------------------------------------------- |
 | `SHOW_FULL_PATH`               | `false` | `false` → `./dirname`, `true` → full absolute path  |
 | `SHOW_TOKEN_ABSOLUTE`          | `true`  | `50.0k` in the context segment                      |
-| `SHOW_TOKEN_PERCENT_TOTAL`     | `true`  | `25.0%` in the context segment                      |
+| `SHOW_TOKEN_PERCENT_TOTAL`     | `true`  | `36%` in the context segment                        |
+| `SHOW_CONTEXT_WARNING`         | `true`  | Context turns orange from 80 %, red from 90 %       |
 | `SHOW_COST_INFO`               | `true`  | `$1.23 session` in line 3                           |
 | `SHOW_EFFORT_BADGE`            | `true`  | Append the 4-star effort meter (`☆☆☆☆`…`★★★★`)      |
 | `SHOW_1M_BADGE`                | `true`  | Append `¹ᴹ` for `[1m]` variants                     |

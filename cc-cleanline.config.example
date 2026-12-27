@@ -17,8 +17,11 @@
 # Hide the absolute token count (only show the percentage).
 # SHOW_TOKEN_ABSOLUTE=false
 
-# Hide the context-window percentage (only show the absolute count).
+# Hide the context percentage (only show the absolute count).
 # SHOW_TOKEN_PERCENT_TOTAL=false
+
+# Keep the model colour instead of turning orange / red when context fills up.
+# SHOW_CONTEXT_WARNING=false
 
 # Hide the session cost in line 3.
 # SHOW_COST_INFO=false

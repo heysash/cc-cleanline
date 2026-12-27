@@ -108,3 +108,48 @@ setup() {
     result=$(get_context_display 50000 200000 'COLOR_X')
     assert_contains "$result" '|COLOR_X'
 }
+
+# --- get_context_display: native percentage -----------------------------------
+
+@test "get_context_display: used_percentage wins over the computed value" {
+    result=$(get_context_display 320000 1000000 'X' 80)
+    [ "${result%|*}" = '320.0k · 80%' ]
+}
+
+@test "get_context_display: used_percentage is rounded to an integer" {
+    result=$(get_context_display 50000 200000 'X' 32.5)
+    [ "${result%|*}" = '50.0k · 33%' ]
+}
+
+@test "get_context_display: null used_percentage falls back to the window" {
+    result=$(get_context_display 50000 200000 'X' 'null')
+    [ "${result%|*}" = '50.0k · 25.0%' ]
+}
+
+# --- get_context_display: warning color ---------------------------------------
+
+@test "get_context_display: 79% keeps the model color" {
+    result=$(get_context_display 316000 1000000 'MODEL' 79)
+    [ "${result##*|}" = 'MODEL' ]
+}
+
+@test "get_context_display: 80% → orange" {
+    result=$(get_context_display 320000 1000000 'MODEL' 80)
+    [ "${result##*|}" = "$COLOR_ORANGE" ]
+}
+
+@test "get_context_display: 90% → red" {
+    result=$(get_context_display 360000 1000000 'MODEL' 90)
+    [ "${result##*|}" = "$COLOR_RED" ]
+}
+
+@test "get_context_display: the fallback percentage warns too" {
+    result=$(get_context_display 175000 200000 'MODEL')
+    [ "${result##*|}" = "$COLOR_ORANGE" ]
+}
+
+@test "get_context_display: SHOW_CONTEXT_WARNING=false keeps the model color" {
+    SHOW_CONTEXT_WARNING=false
+    result=$(get_context_display 360000 1000000 'MODEL' 90)
+    [ "${result##*|}" = 'MODEL' ]
+}

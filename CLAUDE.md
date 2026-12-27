@@ -78,7 +78,7 @@ Every `lib/*.sh` formatter follows the same convention:
 - Returns a single string of the form `text|color` on stdout. A blank
   string means "this segment has no data — skip it."
 - No direct JSON parsing inside modules. `cc-cleanline.sh` parses once
-  (one `jq` call into 19 line-based shell variables) and passes the
+  (one `jq` call into 25 line-based shell variables) and passes the
   values in.
 
 `output_status_line` in `lib/display-formatter.sh` takes the rendered
@@ -97,6 +97,10 @@ whole adaptive-layout logic.
 - **`[1m]` is a context-window suffix, not a separate model.** Strip
   it, set `is_1m`, render the `¹ᴹ` badge — but otherwise treat the
   model identically (same colour, same legacy status).
+- **The context percentage is `context_window.used_percentage`.** Since
+  Claude Code 2.1.336 it counts against the auto-compact window (400k by
+  default on current 1M models), not the full window. Only when the field
+  is missing or `null` do we compute it from `context_window_size`.
 - **`jq` output is line-based, not TSV.** `IFS=$'\t' read -r` collapses
   consecutive tabs and silently shifts fields when one is empty
   (classic Bash gotcha). We use a `while IFS= read -r line; do
