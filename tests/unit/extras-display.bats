@@ -5,6 +5,9 @@ load '../helpers.bash'
 
 setup() {
     source_module "lib/extras-display.sh"
+    # Both are off by default; most tests below cover their rendering.
+    SHOW_WORKTREE_LINE=true
+    SHOW_PR=true
 }
 
 # --- format_worktree_line -----------------------------------------------------
@@ -132,4 +135,33 @@ setup() {
     pr_num=$(jq -r '.pr.number // ""' tests/fixtures/opus-4-7-basic.json)
     pr_state=$(jq -r '.pr.review_state // ""' tests/fixtures/opus-4-7-basic.json)
     [ -z "$(format_extras_line "$style" "$vim" "$pr_num" "$pr_state")" ]
+}
+
+# --- defaults and worktree marker ---------------------------------------------
+
+@test "defaults: worktree line and PR are off, the marker is on" {
+    source_module "lib/extras-display.sh"
+    [ -z "$(format_worktree_line 'curious-feature' 'main')" ]
+    [ -z "$(format_extras_line '' '' '42' 'approved')" ]
+    [ "$(format_worktree_marker 'curious-feature' '')" = ' 🌿' ]
+}
+
+@test "extras: SHOW_PR=false keeps the other fields" {
+    SHOW_PR=false
+    result=$(format_extras_line 'Explanatory' 'INSERT' '42' 'approved')
+    [ "${result%|*}" = '⚙ style: Explanatory · vim: INSERT' ]
+}
+
+@test "worktree marker: shown for a worktree made with git worktree add" {
+    [ "$(format_worktree_marker '' 'feature-xyz')" = ' 🌿' ]
+}
+
+@test "worktree marker: empty outside a worktree" {
+    [ -z "$(format_worktree_marker '' '')" ]
+    [ -z "$(format_worktree_marker 'null' 'null')" ]
+}
+
+@test "worktree marker: SHOW_WORKTREE_MARKER=false → empty" {
+    SHOW_WORKTREE_MARKER=false
+    [ -z "$(format_worktree_marker 'curious-feature' 'curious-feature')" ]
 }

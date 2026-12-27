@@ -32,11 +32,17 @@
 # Hide the ⚠legacy hint for legacy and deprecated model IDs.
 # SHOW_LEGACY_MARKER=false
 
-# Suppress line 4 (worktree info) even when a worktree is active.
-# SHOW_WORKTREE_LINE=false
+# Hide the 🌿 behind the branch name inside a worktree.
+# SHOW_WORKTREE_MARKER=false
+
+# Add line 4 with the worktree's name and branch.
+# SHOW_WORKTREE_LINE=true
 
 # Suppress line 5 (output style / vim / PR) even when fields are set.
 # SHOW_EXTRAS_LINE=false
+
+# Show the pull request in line 5 (Claude Code's footer already links it).
+# SHOW_PR=true
 
 # Append the Claude Code version (e.g. "v2.1.150") to line 5.
 # SHOW_VERSION=true
