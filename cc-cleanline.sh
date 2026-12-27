@@ -135,6 +135,13 @@ if [[ "$context_result" == "$context_display" ]]; then
     context_color=""
 fi
 
+# The cache hint belongs to the context segment and shares its color.
+cache_hint=$(format_cache_hint "$cache_warm" "$cache_recache_tokens")
+if [[ -n "$cache_hint" ]]; then
+    context_display="${context_display}${context_display:+ }${cache_hint}"
+    context_color="${context_color:-$COLOR_NEUTRAL_TEXT}"
+fi
+
 time_until_reset=$(format_time_until_reset "$rate_limit_5h_reset")
 
 rate_limit_result=$(format_rate_limit "$rate_limit_5h_pct")

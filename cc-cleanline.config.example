@@ -39,6 +39,11 @@
 # Hide the ¹ᴹ badge for [1m] context-window variants.
 # SHOW_1M_BADGE=false
 
+# Hide "❄ cache cold" (the next message re-processes the whole conversation),
+# or change how many tokens it takes to show it.
+# SHOW_CACHE_COLD=false
+# CACHE_COLD_MIN_TOKENS=100000
+
 # Hide the ⚠legacy hint for legacy and deprecated model IDs.
 # SHOW_LEGACY_MARKER=false
 
