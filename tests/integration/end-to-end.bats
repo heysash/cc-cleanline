@@ -43,6 +43,21 @@ run_snapshot() {
     assert_snapshot "$name" "$actual"
 }
 
+@test "snapshot: opus-5-6-basic" {
+    require_jq
+    run_snapshot opus-5-6-basic
+}
+
+@test "snapshot: opus-5-6-1m-context" {
+    require_jq
+    run_snapshot opus-5-6-1m-context
+}
+
+@test "snapshot: sonnet-5-6" {
+    require_jq
+    run_snapshot sonnet-5-6
+}
+
 @test "snapshot: fable-5-2" {
     require_jq
     run_snapshot fable-5-2
@@ -153,7 +168,47 @@ run_snapshot() {
     run_snapshot max-effort
 }
 
+@test "snapshot: no-rate-limits" {
+    # rate_limits is absent for API-key users and before the first API
+    # response: no 5h segment and no reset countdown, never "Low".
+    require_jq
+    run_snapshot no-rate-limits
+}
+
 @test "snapshot: high-rate-limit" {
     require_jq
     run_snapshot high-rate-limit
+}
+
+# --- .local overrides ---------------------------------------------------------
+
+# Run a copy of the script with the given .local content, so a real
+# cc-cleanline.config.local in the checkout is neither used nor touched.
+_run_with_local_config() {
+    local fixture="$1" local_config="$2"
+    local copy="${SNAPSHOT_TMPDIR}/copy"
+    mkdir -p "$copy"
+    cp -R "${REPO_ROOT}/cc-cleanline.sh" "${REPO_ROOT}/cc-cleanline.config.sh" \
+        "${REPO_ROOT}/lib" "${REPO_ROOT}/happy-mode" "$copy/"
+    printf '%s\n' "$local_config" > "${copy}/cc-cleanline.config.local"
+    (
+        cd "$SNAPSHOT_TMPDIR" || exit 1
+        CC_CLEANLINE_MOCK_NOW=1748269800 HAPPY_MODE=false \
+            "${copy}/cc-cleanline.sh" < "${FIXTURES_DIR}/${fixture}.json"
+    )
+}
+
+@test "SHOW_COST_INFO=false in .local hides the cost, keeps the 5h limit" {
+    require_jq
+    result=$(_run_with_local_config high-rate-limit 'SHOW_COST_INFO=false')
+    assert_contains "$result" '5h Limit: High 93%'
+    assert_not_contains "$result" 'session'
+    # No dangling separator behind the limit.
+    assert_not_contains "$(printf '%s\n' "$result" | sed -n 3p)" '·'
+}
+
+@test "SHOW_COST_INFO=false without rate limits drops line 3 entirely" {
+    require_jq
+    result=$(_run_with_local_config no-rate-limits 'SHOW_COST_INFO=false')
+    [ "$(printf '%s\n' "$result" | wc -l)" -eq 2 ]
 }

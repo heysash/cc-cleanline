@@ -115,29 +115,29 @@ setup() {
     assert_not_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Opus 5.5 → '★ Opus 5.5|<color>' (current Opus)" {
-    result=$(get_model_info 'claude-opus-5-5')
-    assert_contains "$result" '★ Opus 5.5'
+@test "get_model_info: Opus 5.6 → '★ Opus 5.6|<color>' (current Opus)" {
+    result=$(get_model_info 'claude-opus-5-6')
+    assert_contains "$result" '★ Opus 5.6'
     assert_not_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Opus 5.5 with [1m] → adds ¹ᴹ badge" {
-    result=$(get_model_info 'claude-opus-5-5[1m]')
-    assert_contains "$result" '★ Opus 5.5 ¹ᴹ'
+@test "get_model_info: Opus 5.6 with [1m] → adds ¹ᴹ badge" {
+    result=$(get_model_info 'claude-opus-5-6[1m]')
+    assert_contains "$result" '★ Opus 5.6 ¹ᴹ'
     assert_not_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Opus 5.5 Bedrock ID → provider prefix ignored by end-anchoring" {
-    # Bedrock's Messages-API IDs are the dateless first-party ID with an
-    # 'anthropic.' prefix; the leading * of the case pattern absorbs it.
-    result=$(get_model_info 'anthropic.claude-opus-5-5')
-    assert_contains "$result" '★ Opus 5.5'
+@test "get_model_info: Opus 5.6 Bedrock ID → provider prefix ignored by end-anchoring" {
+    # The leading * of the case pattern absorbs the 'global.anthropic.'
+    # prefix of the Bedrock inference-profile ID.
+    result=$(get_model_info 'global.anthropic.claude-opus-5-6')
+    assert_contains "$result" '★ Opus 5.6'
     assert_not_contains "$result" 'legacy'
 }
 
-@test "get_model_info: Sonnet 5.5 → '☆ Sonnet 5.5' (current Sonnet)" {
-    result=$(get_model_info 'claude-sonnet-5-5')
-    assert_contains "$result" '☆ Sonnet 5.5'
+@test "get_model_info: Sonnet 5.6 → '☆ Sonnet 5.6' (current Sonnet)" {
+    result=$(get_model_info 'claude-sonnet-5-6')
+    assert_contains "$result" '☆ Sonnet 5.6'
     assert_not_contains "$result" 'legacy'
 }
 
@@ -164,6 +164,18 @@ setup() {
 @test "get_model_info: Fable 5 → legacy marker (demoted by Fable 5.1)" {
     result=$(get_model_info 'claude-fable-5')
     assert_contains "$result" '✦ Fable 5'
+    assert_contains "$result" 'legacy'
+}
+
+@test "get_model_info: Opus 5.5 → legacy marker (demoted by Opus 5.6)" {
+    result=$(get_model_info 'claude-opus-5-5')
+    assert_contains "$result" '★ Opus 5.5'
+    assert_contains "$result" 'legacy'
+}
+
+@test "get_model_info: Opus 5.5 with [1m] → keeps ¹ᴹ badge alongside legacy" {
+    result=$(get_model_info 'claude-opus-5-5[1m]')
+    assert_contains "$result" '★ Opus 5.5 ¹ᴹ'
     assert_contains "$result" 'legacy'
 }
 
@@ -206,6 +218,12 @@ setup() {
 @test "get_model_info: Opus 4.6 → legacy marker" {
     result=$(get_model_info 'claude-opus-4-6')
     assert_contains "$result" 'Opus 4.6'
+    assert_contains "$result" 'legacy'
+}
+
+@test "get_model_info: Sonnet 5.5 → legacy marker (demoted by Sonnet 5.6)" {
+    result=$(get_model_info 'claude-sonnet-5-5')
+    assert_contains "$result" '☆ Sonnet 5.5'
     assert_contains "$result" 'legacy'
 }
 
@@ -313,18 +331,18 @@ setup() {
 # --- get_model_info: effort badges --------------------------------------------
 
 @test "get_model_info: appends effort star meter when level given" {
-    result=$(get_model_info 'claude-opus-5-5' 'Opus' 'max')
+    result=$(get_model_info 'claude-opus-5-6' 'Opus' 'max')
     assert_contains "$result" '★★★★'
 }
 
 @test "get_model_info: effort 'high' renders as '★★☆☆'" {
-    result=$(get_model_info 'claude-opus-5-5' 'Opus' 'high')
-    assert_contains "$result" 'Opus 5.5 ★★☆☆'
+    result=$(get_model_info 'claude-opus-5-6' 'Opus' 'high')
+    assert_contains "$result" 'Opus 5.6 ★★☆☆'
 }
 
 @test "get_model_info: effort badge skipped when SHOW_EFFORT_BADGE=false" {
     SHOW_EFFORT_BADGE=false
-    result=$(get_model_info 'claude-opus-5-5' 'Opus' 'max')
+    result=$(get_model_info 'claude-opus-5-6' 'Opus' 'max')
     # The Opus icon is also '★', so check for the badge-specific 4-star run.
     assert_not_contains "$result" '★★'
 }
@@ -367,6 +385,23 @@ setup() {
     assert_not_contains "$result" 'Opus 5.5'
 }
 
+@test "guard: opus-5-6 is matched by its own entry, never the major-only *opus-5" {
+    result=$(get_model_info 'claude-opus-5-6')
+    assert_contains "$result" '★ Opus 5.6'
+}
+
+@test "guard: opus-5-6 case does NOT swallow a hypothetical opus-5-60" {
+    result=$(get_model_info 'claude-opus-5-60')
+    assert_not_contains "$result" 'Opus 5.6'
+}
+
+@test "guard: opus-4-6 stays Opus 4.6 and never collapses into Opus 5.6" {
+    # The 4-6 and 5-6 IDs differ by a single digit.
+    result=$(get_model_info 'claude-opus-4-6')
+    assert_contains "$result" 'Opus 4.6'
+    assert_not_contains "$result" 'Opus 5'
+}
+
 @test "guard: opus-4-5 stays Opus 4.5 and never collapses into Opus 5" {
     # Minor entries must win over the *opus-5 major-only pattern.
     result=$(get_model_info 'claude-opus-4-5')
@@ -391,8 +426,24 @@ setup() {
     assert_not_contains "$result" 'Sonnet 5.5'
 }
 
+@test "guard: sonnet-5-6 is matched by its own entry, never the major-only *sonnet-5" {
+    result=$(get_model_info 'claude-sonnet-5-6')
+    assert_contains "$result" '☆ Sonnet 5.6'
+}
+
+@test "guard: sonnet-5-6 case does NOT swallow a hypothetical sonnet-5-60" {
+    result=$(get_model_info 'claude-sonnet-5-60')
+    assert_not_contains "$result" 'Sonnet 5.6'
+}
+
+@test "guard: sonnet-4-6 stays Sonnet 4.6 and never collapses into Sonnet 5.6" {
+    result=$(get_model_info 'claude-sonnet-4-6')
+    assert_contains "$result" 'Sonnet 4.6'
+    assert_not_contains "$result" 'Sonnet 5'
+}
+
 @test "guard: retired sonnet-4-5 never collapses into Sonnet 5" {
-    # The retired 4-5 and the current 5-5 IDs differ by a single digit.
+    # The retired 4-5 and the legacy 5-5 IDs differ by a single digit.
     # *sonnet-4-5 was removed on retirement (2026-11-30), so only the
     # negative half of the old digit-swap guard remains.
     result=$(get_model_info 'claude-sonnet-4-5')

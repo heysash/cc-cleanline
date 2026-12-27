@@ -3,7 +3,7 @@
 # CC CleanLine — modular status line for Claude Code
 # ====================================================================
 # Reads the Claude Code statusline JSON from stdin, delegates rendering
-# to focused modules under lib/, and prints a 3- to 5-line status line.
+# to focused modules under lib/, and prints a 2- to 5-line status line.
 # ====================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -67,8 +67,8 @@ done < <(printf '%s' "$input" | jq -r '
     .context_window.total_input_tokens // 0,
     .context_window.context_window_size // 200000,
     .exceeds_200k_tokens // false,
-    .rate_limits.five_hour.used_percentage // 0,
-    .rate_limits.five_hour.resets_at // 0,
+    .rate_limits.five_hour.used_percentage // "",
+    .rate_limits.five_hour.resets_at // "",
     .output_style.name // "",
     .vim.mode // "",
     .worktree.name // "",

@@ -54,6 +54,9 @@ SHOW_FULL_PATH=false                    # false → "./dirname"; true → absolu
 SHOW_TOKEN_ABSOLUTE=true                # "59.0k" in the context segment
 SHOW_TOKEN_PERCENT_TOTAL=true           # "29.5%" in the context segment
 
+# Session cost
+SHOW_COST_INFO=true                     # "$1.23 session" in line 3
+
 # Model-name decorations
 SHOW_EFFORT_BADGE=true                  # 4-star effort meter (☆☆☆☆ … ★★★★) next to model
 SHOW_1M_BADGE=true                      # ¹ᴹ next to the model name for [1m] IDs

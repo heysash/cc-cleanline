@@ -1,8 +1,8 @@
 #!/bin/bash
 # Display formatter for CC CleanLine.
-# Composes the final status line — 3 core lines always, plus an adaptive
-# 4th (worktree) and 5th (extras: output style / vim mode / PR) line that
-# only appear when their data is present.
+# Composes the final status line — 2 core lines always, plus an adaptive
+# 3rd (5h limit / cost), 4th (worktree) and 5th (extras: output style /
+# vim mode / PR) line that only appear when their data is present.
 
 # Render a directory path, honouring SHOW_FULL_PATH.
 format_directory_path() {

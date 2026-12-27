@@ -41,6 +41,11 @@ teardown() {
     [ -z "$(format_session_cost '')" ]
 }
 
+@test "format_session_cost: SHOW_COST_INFO=false → empty" {
+    SHOW_COST_INFO=false
+    [ -z "$(format_session_cost 1.23)" ]
+}
+
 # --- format_rate_limit --------------------------------------------------------
 
 @test "format_rate_limit: 22% → 'Low'" {
@@ -81,6 +86,11 @@ teardown() {
 
 @test "format_rate_limit: empty input → empty output" {
     [ -z "$(format_rate_limit '')" ]
+}
+
+@test "format_rate_limit: a reported 0% is real data → 'Low'" {
+    result=$(format_rate_limit 0)
+    assert_contains "$result" 'Low'
 }
 
 @test "format_rate_limit: null → empty output" {
