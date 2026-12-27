@@ -180,6 +180,13 @@ run_snapshot() {
     run_snapshot high-rate-limit
 }
 
+# Compared line by line: only line 3 belongs to this feature.
+@test "high-weekly-limit: the weekly limit joins line 3 between 5h and cost" {
+    require_jq
+    result=$(_run_for_snapshot high-weekly-limit | sed -n 3p)
+    [ "$result" = '  ● 5h Limit: Low · Week: 82% (2d 4h) · $6.18 session' ]
+}
+
 # --- .local overrides ---------------------------------------------------------
 
 # Run a copy of the script with the given .local content, so a real

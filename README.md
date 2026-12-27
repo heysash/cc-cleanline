@@ -41,7 +41,8 @@ appear only when the underlying data is present.
 - **Line 1** — git status + cwd
 - **Line 2** — model (icon, name, `¹ᴹ` if 1M context, 4-star effort meter) + token usage + reset countdown
 - **Line 3** — 5h rate-limit bucket + session cost; each part is left out
-  while Claude Code reports no data for it (`rate_limits` exists only for
+  while Claude Code reports no data for it, and the weekly limit joins in
+  only from 75 % on: `Week: 82% (2d 4h)` (`rate_limits` exists only for
   claude.ai subscribers, after the first API response)
 - **Line 4** *(optional)* — worktree name + branch when inside a Claude Code worktree
 - **Line 5** *(optional)* — output style + Vim mode + PR number/state, in any combination
@@ -140,6 +141,8 @@ Toggles most users care about:
 | `SHOW_TOKEN_ABSOLUTE`          | `true`  | `50.0k` in the context segment                      |
 | `SHOW_TOKEN_PERCENT_TOTAL`     | `true`  | `25.0%` in the context segment                      |
 | `SHOW_COST_INFO`               | `true`  | `$1.23 session` in line 3                           |
+| `SHOW_WEEKLY_LIMIT`            | `true`  | `Week: 82% (2d 4h)` in line 3, once it gets tight   |
+| `WEEKLY_LIMIT_THRESHOLD`       | `75`    | Percentage from which the weekly limit shows        |
 | `SHOW_EFFORT_BADGE`            | `true`  | Append the 4-star effort meter (`☆☆☆☆`…`★★★★`)      |
 | `SHOW_1M_BADGE`                | `true`  | Append `¹ᴹ` for `[1m]` variants                     |
 | `SHOW_LEGACY_MARKER`           | `true`  | Append `⚠legacy` for legacy and deprecated models   |
@@ -200,7 +203,7 @@ lib/
   git-status.sh                  # git branch + change counts
   model-detection.sh             # model.id pattern matching
   context-display.sh             # token count + window %
-  usage-tracking.sh              # cost + 5h rate-limit + reset countdown
+  usage-tracking.sh              # cost + 5h / weekly limit + reset countdown
   extras-display.sh              # worktree / style / vim / PR
   display-formatter.sh           # adaptive 2-5 line composer
   happy-mode-integration.sh      # bridge to happy-mode engine

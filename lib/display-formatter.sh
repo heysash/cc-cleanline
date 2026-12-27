@@ -1,7 +1,7 @@
 #!/bin/bash
 # Display formatter for CC CleanLine.
 # Composes the final status line — 2 core lines always, plus an adaptive
-# 3rd (5h limit / cost), 4th (worktree) and 5th (extras: output style /
+# 3rd (5h limit / weekly limit / cost), 4th (worktree) and 5th (extras: output style /
 # vim mode / PR) line that only appear when their data is present.
 
 # Render a directory path, honouring SHOW_FULL_PATH.
@@ -52,27 +52,28 @@ _print_line2() {
     printf '%b\n' "$line"
 }
 
-# Print line 3: rate-limit status + session cost.
-# Either segment may be empty; the line is suppressed entirely if both are.
+# Print line 3: 5h limit + weekly limit + session cost, joined with " · ".
+# Each segment may be empty; the line is suppressed entirely if all are.
 _print_line3() {
     local rate_limit_status="$1" rate_limit_color="$2"
     local session_cost="$3"
+    local weekly_limit="$4" weekly_limit_color="$5"
 
-    if [[ -z "$rate_limit_status" ]] && [[ -z "$session_cost" ]]; then
-        return
-    fi
-
-    local line='  '  # two-space indent matches the legacy layout
+    local separator line=''
+    separator=" $(_render_segment "·" "$COLOR_NEUTRAL_TEXT") "
     if [[ -n "$rate_limit_status" ]]; then
-        line="${line}$(_render_segment "$rate_limit_status" "$rate_limit_color")"
+        line="$(_render_segment "$rate_limit_status" "$rate_limit_color")"
     fi
-    if [[ -n "$rate_limit_status" ]] && [[ -n "$session_cost" ]]; then
-        line="${line} $(_render_segment "·" "$COLOR_NEUTRAL_TEXT") "
+    if [[ -n "$weekly_limit" ]]; then
+        line="${line}${line:+$separator}$(_render_segment "$weekly_limit" "$weekly_limit_color")"
     fi
     if [[ -n "$session_cost" ]]; then
-        line="${line}$(_render_segment "${session_cost} session" "$COLOR_NEUTRAL_TEXT")"
+        line="${line}${line:+$separator}$(_render_segment "${session_cost} session" "$COLOR_NEUTRAL_TEXT")"
     fi
-    printf '%b\n' "$line"
+
+    if [[ -n "$line" ]]; then
+        printf '  %b\n' "$line"  # two-space indent matches the legacy layout
+    fi
 }
 
 # Print line 4 (optional): worktree info.
@@ -101,10 +102,11 @@ _print_line5() {
 #  11  session_cost
 #  12  worktree_text        13  worktree_color
 #  14  extras_text          15  extras_color
+#  16  weekly_limit_text    17  weekly_limit_color
 output_status_line() {
     _print_line1 "$1" "$2" "$3"
     _print_line2 "$4" "$5" "$6" "$7" "$8"
-    _print_line3 "$9" "${10}" "${11}"
+    _print_line3 "$9" "${10}" "${11}" "${16}" "${17}"
     _print_line4 "${12}" "${13}"
     _print_line5 "${14}" "${15}"
 }
