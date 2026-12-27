@@ -50,6 +50,9 @@ ICON_CHECK="✓"
 # Path rendering
 SHOW_FULL_PATH=false                    # false → "./dirname"; true → absolute path
 
+# Git status
+SHOW_UNTRACKED=true                     # "3 new" for files not yet added to git
+
 # Token display
 SHOW_TOKEN_ABSOLUTE=true                # "59.0k" in the context segment
 SHOW_TOKEN_PERCENT_TOTAL=true           # "80%" (of the auto-compact window) in the context segment

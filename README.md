@@ -38,6 +38,10 @@ appear only when the underlying data is present.
 ⚙ style: Explanatory · vim: INSERT · PR #42 ⚠ changes_requested
 ```
 
+The brackets in line 1 hold staged, unstaged and new files
+(`+15/-3, 2 new`). Outside a branch, e.g. during a rebase, the line reads
+`git detached @ 1a2b3c4`.
+
 - **Line 1** — git status + cwd
 - **Line 2** — model (icon, name, `¹ᴹ` if 1M context, 4-star effort meter) + token usage + reset countdown.
   The percentage is Claude Code's own and counts against the auto-compact
@@ -139,6 +143,7 @@ Toggles most users care about:
 | Variable                       | Default | Effect                                              |
 | ------------------------------ | ------- | --------------------------------------------------- |
 | `SHOW_FULL_PATH`               | `false` | `false` → `./dirname`, `true` → full absolute path  |
+| `SHOW_UNTRACKED`               | `true`  | `3 new` in line 1 for files not yet added to git    |
 | `SHOW_TOKEN_ABSOLUTE`          | `true`  | `50.0k` in the context segment                      |
 | `SHOW_TOKEN_PERCENT_TOTAL`     | `true`  | `36%` in the context segment                        |
 | `SHOW_CONTEXT_WARNING`         | `true`  | Context turns orange from 80 %, red from 90 %       |
@@ -200,7 +205,7 @@ cc-cleanline.sh                  # orchestration: parse JSON once, render
 cc-cleanline.config.sh           # defaults
 cc-cleanline.config.local        # your overrides (gitignored)
 lib/
-  git-status.sh                  # git branch + change counts
+  git-status.sh                  # git branch / detached HEAD + change counts
   model-detection.sh             # model.id pattern matching
   context-display.sh             # token count + window %
   usage-tracking.sh              # cost + 5h rate-limit + reset countdown
