@@ -135,6 +135,7 @@ Toggles most users care about:
 | `SHOW_FULL_PATH`               | `false` | `false` → `./dirname`, `true` → full absolute path  |
 | `SHOW_TOKEN_ABSOLUTE`          | `true`  | `50.0k` in the context segment                      |
 | `SHOW_TOKEN_PERCENT_TOTAL`     | `true`  | `25.0%` in the context segment                      |
+| `SHOW_COST_INFO`               | `true`  | `$1.23 session` in line 3                           |
 | `SHOW_EFFORT_BADGE`            | `true`  | Append the 4-star effort meter (`☆☆☆☆`…`★★★★`)      |
 | `SHOW_1M_BADGE`                | `true`  | Append `¹ᴹ` for `[1m]` variants                     |
 | `SHOW_LEGACY_MARKER`           | `true`  | Append `⚠legacy` for legacy and deprecated models   |
@@ -226,7 +227,8 @@ If you used a previous version of cc-cleanline:
 - Your `cc-cleanline.config.local` may reference variables that no
   longer exist (`SHOW_TOKEN_PERCENT_USABLE`, `SHOW_API_COSTS`,
   `SHOW_API_COSTS_WHEN_INCLUDED`, `CONTEXT_METRICS_CACHE_TTL`,
-  `SHOW_MODEL_NAME`). They're harmless — just unused.
+  `SHOW_MODEL_NAME`). They're harmless — just unused. To hide the
+  session cost, set `SHOW_COST_INFO=false`.
 - Model names display correctly now (the old version showed every
   Opus as "Opus 4.1" and every Sonnet as "Sonnet 4").
 - `ccusage` is no longer required.

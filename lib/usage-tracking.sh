@@ -17,8 +17,13 @@ _usage_now() {
 }
 
 # Format a session cost (USD float) as "$X.XX". Empty string for missing / zero.
+# SHOW_COST_INFO=false disables the segment entirely.
 format_session_cost() {
     local cost="$1"
+    if [[ "${SHOW_COST_INFO:-true}" != true ]]; then
+        printf ''
+        return
+    fi
     if [[ -z "$cost" ]] || [[ "$cost" = "null" ]]; then
         printf ''
         return

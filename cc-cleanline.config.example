@@ -20,6 +20,9 @@
 # Hide the context-window percentage (only show the absolute count).
 # SHOW_TOKEN_PERCENT_TOTAL=false
 
+# Hide the session cost in line 3.
+# SHOW_COST_INFO=false
+
 # Hide the 4-star effort meter (☆☆☆☆ … ★★★★) next to the model.
 # SHOW_EFFORT_BADGE=false
 
