@@ -83,6 +83,11 @@ teardown() {
     [ -z "$(format_rate_limit '')" ]
 }
 
+@test "format_rate_limit: a reported 0% is real data → 'Low'" {
+    result=$(format_rate_limit 0)
+    assert_contains "$result" 'Low'
+}
+
 @test "format_rate_limit: null → empty output" {
     [ -z "$(format_rate_limit 'null')" ]
 }

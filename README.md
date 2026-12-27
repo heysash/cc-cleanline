@@ -25,8 +25,8 @@ and a dark-grey tint for deprecated models.
 
 ## What the status line looks like
 
-The core is always three lines; lines 4 and 5 appear only when the
-underlying data is present.
+Lines 1 and 2 are always there; line 3 and the optional lines 4 and 5
+appear only when the underlying data is present.
 
 ```
 ● git branch main (+15/-3) ▶ ./cc-cleanline
@@ -38,7 +38,9 @@ underlying data is present.
 
 - **Line 1** — git status + cwd
 - **Line 2** — model (icon, name, `¹ᴹ` if 1M context, 4-star effort meter) + token usage + reset countdown
-- **Line 3** — 5h rate-limit bucket + session cost
+- **Line 3** — 5h rate-limit bucket + session cost; each part is left out
+  while Claude Code reports no data for it (`rate_limits` exists only for
+  claude.ai subscribers, after the first API response)
 - **Line 4** *(optional)* — worktree name + branch when inside a Claude Code worktree
 - **Line 5** *(optional)* — output style + Vim mode + PR number/state, in any combination
 
@@ -195,7 +197,7 @@ lib/
   context-display.sh             # token count + window %
   usage-tracking.sh              # cost + 5h rate-limit + reset countdown
   extras-display.sh              # worktree / style / vim / PR
-  display-formatter.sh           # adaptive 3-5 line composer
+  display-formatter.sh           # adaptive 2-5 line composer
   happy-mode-integration.sh      # bridge to happy-mode engine
 happy-mode/
   engine.sh                      # core: cooldown, triggers, achievements

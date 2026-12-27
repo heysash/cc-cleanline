@@ -5,7 +5,7 @@ Guidance for Claude Code when working in this repository.
 ## Overview
 
 CC CleanLine is a Bash-based status line for Claude Code. It reads the
-statusline JSON Claude Code pipes on stdin, formats a 3- to 5-line
+statusline JSON Claude Code pipes on stdin, formats a 2- to 5-line
 status line, and prints it to stdout. The whole thing is plain shell —
 no Node, no Python, no daemon.
 
@@ -16,10 +16,11 @@ Two design choices drive the rest:
    `rate_limits.five_hour.*`, `worktree.*`, `output_style.name`,
    `vim.mode`, `pr.*`, `effort.level`) is read straight from stdin —
    never recomputed from the `.jsonl` transcript or third-party tools.
-2. **Adaptive output.** Lines 1–3 are always rendered. Lines 4
-   (worktree) and 5 (style / vim / PR) appear only when the underlying
-   fields are populated, so the status line stays quiet when there's
-   nothing to say.
+2. **Adaptive output.** Lines 1–2 are always rendered. Lines 3 (5h limit
+   / cost), 4 (worktree) and 5 (style / vim / PR) appear only when the
+   underlying fields are populated, so the status line stays quiet when
+   there's nothing to say. Absent fields reach the modules as empty
+   strings, never as `0` — a missing `rate_limits` must not read "Low".
 
 ## Commands
 
@@ -52,7 +53,7 @@ lib/                       # display modules
   context-display.sh       # token count + window %
   usage-tracking.sh        # cost + 5h rate-limit + reset countdown
   extras-display.sh        # worktree / output style / vim / PR
-  display-formatter.sh     # adaptive 3-5 line composer
+  display-formatter.sh     # adaptive 2-5 line composer
   happy-mode-integration.sh# bridge: caller-globals → engine ctx
 
 happy-mode/                # easter eggs (opt-in)

@@ -153,6 +153,13 @@ run_snapshot() {
     run_snapshot max-effort
 }
 
+@test "snapshot: no-rate-limits" {
+    # rate_limits is absent for API-key users and before the first API
+    # response: no 5h segment and no reset countdown, never "Low".
+    require_jq
+    run_snapshot no-rate-limits
+}
+
 @test "snapshot: high-rate-limit" {
     require_jq
     run_snapshot high-rate-limit
