@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.webp" alt="CC CleanLine — a modern status line for Claude Code" width="100%">
+  <img src="assets/cover.webp" alt="CC CleanLine: the status line for Claude Code, shown below a terminal prompt with git branch, model, context usage, 5h limit and session cost" width="100%">
 </p>
 
 ```
@@ -10,13 +10,15 @@
   \____\____|  \____|_|\___|\__,_|_| |_|_____|_|_| |_|\___|
 ```
 
-# CC CleanLine — a modern status line for Claude Code
+# CC CleanLine: the status line for Claude Code
 
-A modular, opinionated status line for Claude Code that surfaces the
-information you actually need — model, context, rate-limit, cost, plus
-adaptive Worktree / Output-Style / Vim / PR rows — without visual noise.
+CC CleanLine shows what you need while you work: git branch, model,
+context usage, 5-hour limit and session cost. Worktree, output style,
+Vim mode and PR status get their own lines, and only when there is
+something to show.
 
-Rewritten in 2026 to consume Claude Code's native statusline JSON fields
+It is a set of small Bash modules, with no Node, no Python and no
+background process, built to read Claude Code's native statusline JSON
 directly (`context_window.*`, `cost.*`, `rate_limits.*`, `worktree.*`,
 `output_style.*`, `vim.*`, `pr.*`, `effort.level`) and to recognise the
 current model line-up: **Fable 5.2**, **Opus 5.6** (incl. `[1m]` context),
