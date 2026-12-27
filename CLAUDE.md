@@ -48,7 +48,7 @@ cc-cleanline.sh            # orchestration: jq once, dispatch, print
 cc-cleanline.config.sh     # defaults (overridable via .local file)
 
 lib/                       # display modules
-  git-status.sh            # branch + change counts
+  git-status.sh            # branch / detached HEAD + change counts
   model-detection.sh       # model.id pattern → display/icon/color
   context-display.sh       # token count + window %
   usage-tracking.sh        # cost + 5h rate-limit + reset countdown

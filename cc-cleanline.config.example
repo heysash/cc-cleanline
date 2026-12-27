@@ -14,6 +14,9 @@
 # Show the full absolute path instead of just ./dirname.
 # SHOW_FULL_PATH=true
 
+# Hide the count of new files ("3 new"); also speeds up very large repos.
+# SHOW_UNTRACKED=false
+
 # Hide the absolute token count (only show the percentage).
 # SHOW_TOKEN_ABSOLUTE=false
 
