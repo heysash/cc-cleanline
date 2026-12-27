@@ -13,9 +13,9 @@
 # CC CleanLine: the status line for Claude Code
 
 CC CleanLine shows what you need while you work: git branch, model,
-context usage, 5-hour limit and session cost. Worktree, output style,
-Vim mode and PR status get their own lines, and only when there is
-something to show.
+context usage, 5-hour limit and session cost. Output style and Vim mode
+get their own line, and only when there is something to show. Worktree
+details and PR status can be switched on.
 
 It is a set of small Bash modules, with no Node, no Python and no
 background process, built to read Claude Code's native statusline JSON
@@ -34,8 +34,7 @@ appear only when the underlying data is present.
 ● git branch main (+15/-3) ▶ ./cc-cleanline
 ★ Opus 5.6 ¹ᴹ ★★★★ 142.3k · 36% ⏱ Reset 2h 43m
   ● 5h Limit: Medium · $1.23 session
-🌿 worktree: curious-feature ▸ branch: claude/curious-feature
-⚙ style: Explanatory · vim: INSERT · PR #42 ⚠ changes_requested
+⚙ style: Explanatory · vim: INSERT
 ```
 
 The brackets in line 1 hold staged, unstaged and new files
@@ -50,8 +49,12 @@ The brackets in line 1 hold staged, unstaged and new files
   while Claude Code reports no data for it, and the weekly limit joins in
   only from 75 % on: `Week: 82% (2d 4h)` (`rate_limits` exists only for
   claude.ai subscribers, after the first API response)
-- **Line 4** *(optional)* — worktree name + branch when inside a Claude Code worktree
-- **Line 5** *(optional)* — output style + Vim mode + PR number/state, in any combination
+- **Line 4** *(off by default)* — worktree name + branch when inside a Claude
+  Code worktree. Without it, a 🌿 behind the branch in line 1 marks any
+  linked worktree
+- **Line 5** *(optional)* — output style + Vim mode, in any combination. The PR
+  number and state are off by default, because Claude Code's footer already
+  links the pull request
 
 After a long break line 2 can add `❄ cache cold`: the prompt cache has
 expired, so your next message re-processes the whole conversation. Starting
@@ -161,8 +164,10 @@ Toggles most users care about:
 | `SHOW_CACHE_COLD`              | `true`  | `❄ cache cold` in line 2 once the cache has expired |
 | `CACHE_COLD_MIN_TOKENS`        | `50000` | Fewer tokens to re-cache show no hint               |
 | `SHOW_LEGACY_MARKER`           | `true`  | Append `⚠legacy` for legacy and deprecated models   |
-| `SHOW_WORKTREE_LINE`           | `true`  | Render line 4 when in a Claude Code worktree        |
+| `SHOW_WORKTREE_MARKER`         | `true`  | 🌿 behind the branch in line 1 inside a worktree    |
+| `SHOW_WORKTREE_LINE`           | `false` | Render line 4 when in a Claude Code worktree        |
 | `SHOW_EXTRAS_LINE`             | `true`  | Render line 5 (style / vim / PR)                    |
+| `SHOW_PR`                      | `false` | Include the pull request in line 5                  |
 | `SHOW_VERSION`                 | `false` | Append `v2.1.150` to line 5                         |
 | `HAPPY_MODE`                   | `false` | `true`/`test` — see Happy Mode below                |
 

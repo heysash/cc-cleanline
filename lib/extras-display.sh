@@ -27,14 +27,28 @@ _pr_state_icon() {
     esac
 }
 
+# format_worktree_marker <worktree_name> <git_worktree>
+# Outputs " 🌿" (with leading space) to append to the git segment in line 1.
+# worktree_name is set in Claude Code worktree sessions, git_worktree in any
+# linked worktree, also one made with `git worktree add`.
+# Empty string outside a worktree, or if SHOW_WORKTREE_MARKER=false.
+format_worktree_marker() {
+    if [[ "${SHOW_WORKTREE_MARKER:-true}" != true ]]; then
+        return
+    fi
+    if ! _is_blank_value "$1" || ! _is_blank_value "$2"; then
+        printf ' 🌿'
+    fi
+}
+
 # format_worktree_line <worktree_name> <worktree_branch>
 # Outputs: "🌿 worktree: NAME ▸ branch: BRANCH|<color>"
-# Empty string if worktree_name is missing, or if SHOW_WORKTREE_LINE=false.
+# Empty string if worktree_name is missing, or unless SHOW_WORKTREE_LINE=true.
 format_worktree_line() {
     local name="$1"
     local branch="$2"
 
-    if [[ "${SHOW_WORKTREE_LINE:-true}" != true ]]; then
+    if [[ "${SHOW_WORKTREE_LINE:-false}" != true ]]; then
         printf ''
         return
     fi
@@ -53,6 +67,8 @@ format_worktree_line() {
 # format_extras_line <output_style> <vim_mode> <pr_number> <pr_review_state> [version]
 # Outputs: "⚙ style: <s> · vim: <v> · PR #<n> <icon><state>[ · v<version>]|<color>"
 # Empty string if none of the fields are populated.
+# The PR part is off by default (SHOW_PR=true enables it), because Claude Code
+# shows the pull request in its own footer.
 # SHOW_EXTRAS_LINE=false disables the line entirely.
 # SHOW_VERSION=true appends "· v<version>" when version is given.
 format_extras_line() {
@@ -75,7 +91,7 @@ format_extras_line() {
     if ! _is_blank_value "$vim_mode"; then
         parts+=("vim: ${vim_mode}")
     fi
-    if ! _is_blank_value "$pr_number"; then
+    if [[ "${SHOW_PR:-false}" == true ]] && ! _is_blank_value "$pr_number"; then
         local pr_text="PR #${pr_number}"
         local icon
         icon=$(_pr_state_icon "$pr_review_state")
@@ -102,5 +118,6 @@ format_extras_line() {
     printf '%s|%s' "$joined" "${COLOR_NEUTRAL_TEXT}"
 }
 
+export -f format_worktree_marker 2>/dev/null || true
 export -f format_worktree_line 2>/dev/null || true
 export -f format_extras_line 2>/dev/null || true

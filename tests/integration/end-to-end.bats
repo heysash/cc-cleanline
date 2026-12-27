@@ -238,3 +238,21 @@ _run_with_local_config() {
     result=$(_run_with_local_config no-rate-limits 'SHOW_COST_INFO=false')
     [ "$(printf '%s\n' "$result" | wc -l)" -eq 2 ]
 }
+
+@test "SHOW_WORKTREE_LINE=true and SHOW_PR=true in .local bring both lines back" {
+    require_jq
+    result=$(_run_with_local_config with-worktree 'SHOW_WORKTREE_LINE=true')
+    assert_contains "$result" '🌿 worktree: curious-feature-abc123'
+    result=$(_run_with_local_config with-pr-context 'SHOW_PR=true')
+    assert_contains "$result" 'PR #42 ⚠ changes_requested'
+}
+
+@test "worktree marker: follows the branch in line 1, never without a repository" {
+    require_jq
+    result=$(_run_for_snapshot with-worktree | sed -n 1p)
+    assert_not_contains "$result" '🌿'
+    git init -q "$SNAPSHOT_TMPDIR"
+    git -C "$SNAPSHOT_TMPDIR" symbolic-ref HEAD refs/heads/main
+    result=$(_run_for_snapshot with-worktree | sed -n 1p)
+    [ "$result" = '● git branch main 🌿 ▶ ./curious-feature-abc123' ]
+}

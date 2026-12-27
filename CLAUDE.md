@@ -19,7 +19,7 @@ Two design choices drive the rest:
 2. **Adaptive output.** Lines 1–2 are always rendered. Lines 3 (5h limit
    / cost), 4 (worktree) and 5 (style / vim / PR) appear only when the
    underlying fields are populated, so the status line stays quiet when
-   there's nothing to say. Absent fields reach the modules as empty
+   there's nothing to say. Line 4 and the PR in line 5 are opt-in. Absent fields reach the modules as empty
    strings, never as `0` — a missing `rate_limits` must not read "Low".
 
 ## Commands
@@ -160,8 +160,9 @@ and snapshots stay deterministic.
   also behind `us.` / `global.` prefixes) and Vertex AI IDs — including
   dated ones like `claude-haiku-4-5@20251001` — are recognised.
 - Tags / branch-prefixed worktrees from non-Claude tooling aren't
-  treated specially — the worktree line only renders when
-  `worktree.name` is populated by Claude Code.
+  treated specially — they get the 🌿 marker in line 1 (through
+  `workspace.git_worktree`), but the opt-in worktree line only renders
+  when `worktree.name` is populated by Claude Code.
 - Happy Mode's `git log --since='30 seconds ago'` commit detector
   requires that the cwd is inside a git repo at status-line execution
   time. In bare directories the trigger silently downgrades to the

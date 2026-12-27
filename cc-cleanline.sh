@@ -119,6 +119,9 @@ git_worktree="${fields[24]}"
 git_result=$(get_git_status)
 git_status="${git_result%|*}"
 git_color="${git_result##*|}"
+if [[ "$git_color" != "$COLOR_INACTIVE_STATUS" ]]; then
+    git_status="${git_status}$(format_worktree_marker "$worktree_name" "$git_worktree")"
+fi
 
 dir_path=$(format_directory_path "$current_dir")
 

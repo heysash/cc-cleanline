@@ -77,8 +77,10 @@ CACHE_COLD_MIN_TOKENS=50000             # Stay quiet when fewer tokens need re-c
 SHOW_LEGACY_MARKER=true                 # ⚠legacy hint for old model IDs
 
 # Adaptive optional lines
-SHOW_WORKTREE_LINE=true                 # Line 4 when worktree.name is set
+SHOW_WORKTREE_MARKER=true               # 🌿 behind the branch in line 1 inside a worktree
+SHOW_WORKTREE_LINE=false                # Line 4 with worktree name and branch
 SHOW_EXTRAS_LINE=true                   # Line 5 (style / vim / PR)
+SHOW_PR=false                           # PR in line 5; Claude Code's footer shows it too
 SHOW_VERSION=false                      # Append "v2.1.150" to line 5
 
 # --------------------------------------------------------------------
