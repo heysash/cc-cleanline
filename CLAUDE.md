@@ -51,7 +51,7 @@ lib/                       # display modules
   git-status.sh            # branch / detached HEAD + change counts
   model-detection.sh       # model.id pattern → display/icon/color
   context-display.sh       # token count + window %
-  usage-tracking.sh        # cost + 5h rate-limit + reset countdown
+  usage-tracking.sh        # cost + 5h / weekly limit + reset countdown
   extras-display.sh        # worktree / output style / vim / PR
   display-formatter.sh     # adaptive 2-5 line composer
   happy-mode-integration.sh# bridge: caller-globals → engine ctx
@@ -108,6 +108,8 @@ whole adaptive-layout logic.
 - **`HAPPY_MODE` and friends use `${VAR:-default}` in
   `cc-cleanline.config.sh`** so env vars take precedence — important
   for tests, CI, and ad-hoc debugging.
+- **The weekly limit stays hidden below `WEEKLY_LIMIT_THRESHOLD`**
+  (75 %). Below it, the segment is empty by design, not missing data.
 - **macOS ships Bash 3.2** for licence reasons; the codebase avoids
   `mapfile`/`readarray` and other Bash-4-only features.
 

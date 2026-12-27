@@ -151,3 +151,52 @@ teardown() {
     reset=$(jq -r '.rate_limits.five_hour.resets_at' tests/fixtures/high-rate-limit.json)
     [ "$(format_time_until_reset "$reset")" = '15m' ]
 }
+
+# --- format_weekly_limit ------------------------------------------------------
+
+@test "format_weekly_limit: 82% → percentage and days until reset" {
+    # MOCK_NOW + 2d 4h = 1748269800 + 187200 = 1748457000
+    result=$(format_weekly_limit 82.4 1748457000)
+    [ "$result" = "Week: 82% (2d 4h)|${COLOR_ORANGE}" ]
+}
+
+@test "format_weekly_limit: below the threshold → empty" {
+    [ -z "$(format_weekly_limit 74.9 1748457000)" ]
+}
+
+@test "format_weekly_limit: exactly at the threshold → shown" {
+    assert_contains "$(format_weekly_limit 75 1748457000)" 'Week: 75%'
+}
+
+@test "format_weekly_limit: 90% → red" {
+    result=$(format_weekly_limit 90 1748457000)
+    [ "${result##*|}" = "$COLOR_RED" ]
+}
+
+@test "format_weekly_limit: under a day → hours and minutes" {
+    assert_contains "$(format_weekly_limit 95 1748286000)" '(4h 30m)'
+}
+
+@test "format_weekly_limit: whole days → no hours" {
+    # MOCK_NOW + 3 * 86400 = 1748529000
+    assert_contains "$(format_weekly_limit 95 1748529000)" '(3d)'
+}
+
+@test "format_weekly_limit: unknown reset → no countdown" {
+    [ "$(format_weekly_limit 82 '')" = "Week: 82%|${COLOR_ORANGE}" ]
+}
+
+@test "format_weekly_limit: missing or null percentage → empty" {
+    [ -z "$(format_weekly_limit '' 1748457000)" ]
+    [ -z "$(format_weekly_limit 'null' 1748457000)" ]
+}
+
+@test "format_weekly_limit: WEEKLY_LIMIT_THRESHOLD moves the threshold" {
+    WEEKLY_LIMIT_THRESHOLD=40
+    assert_contains "$(format_weekly_limit 41 1748457000)" 'Week: 41%'
+}
+
+@test "format_weekly_limit: SHOW_WEEKLY_LIMIT=false → empty" {
+    SHOW_WEEKLY_LIMIT=false
+    [ -z "$(format_weekly_limit 95 1748457000)" ]
+}

@@ -29,6 +29,10 @@
 # Hide the session cost in line 3.
 # SHOW_COST_INFO=false
 
+# Never show the weekly limit, or show it from another percentage on.
+# SHOW_WEEKLY_LIMIT=false
+# WEEKLY_LIMIT_THRESHOLD=50
+
 # Hide the 4-star effort meter (☆☆☆☆ … ★★★★) next to the model.
 # SHOW_EFFORT_BADGE=false
 
